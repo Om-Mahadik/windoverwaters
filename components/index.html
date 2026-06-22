@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KÆN // Terra & Space Collective</title>
+    
+    <!-- Satoshi Font Family -->
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Unique Color System Design Tokens --- */
+        :root {
+            --midnight: #0b1528;       /* Deep Luxury Ink Blue */
+            --moss: #1b4d3e;           /* Rich, structural earth green */
+            --moss-bright: #2d8a6b;    /* High-contrast vibrant botanical green */
+            --skin-warm: #f6ebd9;      /* Sophisticated warm skin-tone cream */
+            --skin-soft: #fbf6ee;      /* Lighter alabaster cream background */
+            --white-pure: #ffffff;
+            --font-satoshi: 'Satoshi', sans-serif;
+            --transition-fluid: all 0.75s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        /* --- Global Structural Reset --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: none; /* Custom pointer layer activation */
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--skin-soft);
+            color: var(--midnight);
+            font-family: var(--font-satoshi);
+            overflow-x: hidden;
+        }
+
+        body {
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        /* --- Custom Interactive Blending Cursor --- */
+        #custom-cursor {
+            width: 10px;
+            height: 10px;
+            background-color: var(--moss-bright);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.4s cubic-bezier(0.19, 1, 0.22, 1), 
+                        height 0.4s cubic-bezier(0.19, 1, 0.22, 1), 
+                        background-color 0.4s ease;
+        }
+
+        /* Expanded State when hovering interactive content */
+        .hover-active #custom-cursor {
+            width: 60px;
+            height: 60px;
+            background-color: transparent;
+            border: 1px dashed var(--midnight);
+        }
+
+        /* --- Scrollbar Customization --- */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--skin-soft);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--midnight);
+            border-radius: 3px;
+        }
+
+        /* --- Layout & Grid Foundations --- */
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 5rem;
+        }
+
+        section {
+            padding: 12rem 0;
+            position: relative;
+        }
+
+        h1, h2, h3 {
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+            color: var(--midnight);
+        }
+
+        p {
+            color: var(--midnight);
+            opacity: 0.8;
+            font-size: 1.15rem;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        /* --- Editorial Layout Framework Blocks --- */
+        .asymmetric-panel {
+            background: var(--skin-warm);
+            border-radius: 32px;
+            padding: 4.5rem;
+            border: 1px solid rgba(11, 21, 40, 0.05);
+            transition: var(--transition-fluid);
+        }
+
+        /* --- Navigation Architecture --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(251, 246, 238, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(11, 21, 40, 0.06);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 6rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: var(--midnight);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--moss-bright);
+            border-radius: 50%;
+        }
+
+        nav .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 4rem;
+        }
+
+        nav .nav-links a {
+            color: var(--midnight);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: var(--transition-fluid);
+            opacity: 0.6;
+        }
+
+        nav .nav-links a:hover {
+            opacity: 1;
+            color: var(--moss-bright);
+        }
+
+        /* --- Hero Section (Avant-Garde Typography Grid) --- */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 8rem;
+            background: linear-gradient(180deg, var(--skin-soft) 0%, var(--skin-warm) 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .hero-text-block h1 {
+            font-size: 6rem;
+            margin-bottom: 2.5rem;
+            animation: cubicFadeUp 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .hero-text-block h1 em {
+            font-style: normal;
+            color: var(--moss-bright);
+        }
+
+        .hero-text-block p {
+            max-width: 520px;
+            margin-bottom: 3.5rem;
+            animation: cubicFadeUp 1.4s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .action-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem 3rem;
+            background: var(--midnight);
+            color: var(--white-pure);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 16px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            transition: var(--transition-fluid);
+            animation: cubicFadeUp 1.6s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .action-link:hover {
+            background: var(--moss);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(27, 77, 62, 0.15);
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            height: 650px;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 40px 90px rgba(11, 21, 40, 0.08);
+            animation: cubicScaleUp 1.4s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-fluid);
+        }
+
+        .hero-image-wrapper:hover img {
+            transform: scale(1.04);
+        }
+
+        /* --- Conceptual Manifest Section --- */
+        #manifesto {
+            background: var(--midnight);
+            color: var(--skin-soft);
+        }
+
+        #manifesto h2 {
+            color: var(--skin-soft);
+            font-size: 4rem;
+            max-width: 900px;
+            margin-bottom: 6rem;
+        }
+
+        #manifesto h2 mark {
+            background: none;
+            color: var(--skin-warm);
+        }
+
+        .manifesto-columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4rem;
+        }
+
+        .manifesto-card {
+            border-top: 1px solid rgba(251, 246, 238, 0.15);
+            padding-top: 2.5rem;
+        }
+
+        .manifesto-card .num {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--moss-bright);
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .manifesto-card h3 {
+            color: var(--white-pure);
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .manifesto-card p {
+            color: var(--skin-soft);
+            opacity: 0.65;
+            font-size: 1.05rem;
+        }
+
+        /* --- Curated Works (Infinite Scroll Editorial Space) --- */
+        #exhibitions {
+            background: var(--skin-soft);
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--moss-bright);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .exhibition-title-area {
+            margin-bottom: 8rem;
+        }
+
+        .exhibition-title-area h2 {
+            font-size: 4.5rem;
+        }
+
+        .showcase-strip {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 8rem;
+            align-items: center;
+            margin-bottom: 14rem;
+        }
+
+        .showcase-strip.reversed {
+            grid-template-columns: 0.8fr 1.2fr;
+        }
+
+        .showcase-strip.reversed .img-frame {
+            order: 2;
+        }
+
+        .img-frame {
+            border-radius: 48px 48px 0 48px;
+            overflow: hidden;
+            aspect-ratio: 16/11;
+            box-shadow: 0 30px 70px rgba(11,21,40,0.06);
+            background: var(--skin-warm);
+        }
+
+        .img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-fluid);
+        }
+
+        .showcase-strip:hover .img-frame img {
+            transform: scale(1.05);
+        }
+
+        .info-frame h3 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-frame p {
+            margin-bottom: 3rem;
+            max-width: 480px;
+        }
+
+        /* --- Structural Footer Layout --- */
+        footer {
+            background: var(--skin-warm);
+            padding: 8rem 0 4rem 0;
+            border-top: 1px solid rgba(11, 21, 40, 0.08);
+        }
+
+        .footer-top-split {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(3, 1fr);
+            gap: 4rem;
+            padding-bottom: 6rem;
+            border-bottom: 1px solid rgba(11, 21, 40, 0.1);
+        }
+
+        .footer-brand-side p {
+            margin-top: 2rem;
+            max-width: 300px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--midnight);
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-col ul li a {
+            color: var(--midnight);
+            opacity: 0.6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition-fluid);
+        }
+
+        .footer-col ul li a:hover {
+            opacity: 1;
+            color: var(--moss-bright);
+            padding-left: 8px;
+        }
+
+        .footer-base {
+            padding-top: 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+            opacity: 0.5;
+        }
+
+        /* --- Fluid Animations Keyframes --- */
+        @keyframes cubicFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes cubicScaleUp {
+            from {
+                opacity: 0;
+                transform: scale(0.96) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* --- Adaptive Responsive Breakpoints --- */
+        @media(max-width: 1100px) {
+            .container { padding: 0 2.5rem; }
+            .hero-grid, .showcase-strip, .showcase-strip.reversed { grid-template-columns: 1fr; gap: 4rem; }
+            .showcase-strip.reversed .img-frame { order: 0; }
+            .manifesto-columns, .footer-top-split { grid-template-columns: 1fr; }
+            .hero-text-block h1 { font-size: 4rem; }
+            h2 { font-size: 3rem !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Adaptive Custom Tracker Cursor -->
+    <div id="custom-cursor"></div>
+
+    <!-- Main Navigation Header -->
+    <header>
+        <div class="container">
+            <a href="#" class="logo">KÆN<span class="dot"></span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#hero" class="nav-target">Index</a></li>
+                    <li><a href="#manifesto" class="nav-target">Manifesto</a></li>
+                    <li><a href="#exhibitions" class="nav-target">Collections</a></li>
+                    <li><a href="#connect" class="nav-target">Inquire</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Framework Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text-block">
+                    <span class="section-label">Aesthetic Study 042</span>
+                    <h1>Earth-born <em>Objects</em> & Living Space.</h1>
+                    <p>An architectural and industrial design practice positioning heavy midnight-blue structural mediums within warm skin-tone cream canvases and vivid moss fields.</p>
+                    <a href="#exhibitions" class="action-link nav-target">View Spatial Works</a>
+                </div>
+                <div class="hero-image-wrapper">
+                    <!-- Premium Warm Organic Interior Tone Mapping Image -->
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="Minimalist architectural living layout showcasing high-end textures with balanced raw nature tones">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Philosophy/Manifesto Block (Dark Theme Pivot) -->
+    <section id="manifesto">
+        <div class="container">
+            <span class="section-label" style="color: var(--skin-warm);">Our Code</span>
+            <h2>We construct environments where <mark>raw industrial mass</mark> transitions effortlessly back into botanical ecosystems.</h2>
+            
+            <div class="manifesto-columns">
+                <div class="manifesto-card">
+                    <span class="num">// 01</span>
+                    <h3>Chromatic Contrast</h3>
+                    <p>Using deep midnight bases to ground structures, allowing warm skin tones to introduce soft human elements and organic warmth.</p>
+                </div>
+                <div class="manifesto-card">
+                    <span class="num">// 02</span>
+                    <h3>Living Symbiosis</h3>
+                    <p>Integrating active moss gardens and raw stone components directly within pristine luxury interior framing elements.</p>
+                </div>
+                <div class="manifesto-card">
+                    <span class="num">// 03</span>
+                    <h3>Geometric Form</h3>
+                    <p>Rejecting complex configurations for heavy, long-lasting architectural planes that let native greenery take center stage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curated Long Scroll Editorial Exhibits -->
+    <section id="exhibitions">
+        <div class="container">
+            <div class="exhibition-title-area">
+                <span class="section-label">The Archive</span>
+                <h2>Selected Structural Builds</h2>
+            </div>
+
+            <!-- Block 01 -->
+            <div class="showcase-strip">
+                <div class="img-frame">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1200&q=80" alt="Modern concrete pavilion surrounded by lush structural trees">
+                </div>
+                <div class="info-frame">
+                    <span class="section-label">Structure // 01</span>
+                    <h3>The Alabaster Cloister</h3>
+                    <p>A private pavilion draped in light cream stucco panels and anchored by raw midnight-blue iron brackets, designed around a centuries-old forest canopy.</p>
+                    <a href="#connect" class="action-link nav-target">Secure Review</a>
+                </div>
+            </div>
+
+            <!-- Block 02 (Reversed Grid Symmetry) -->
+            <div class="showcase-strip reversed">
+                <div class="info-frame">
+                    <span class="section-label">Structure // 02</span>
+                    <h3>The Midnight Conservatory</h3>
+                    <p>A towering sanctuary using black-blue metal lattices to hold heavy sheets of clear glass, bringing rich external moss environments into the main lounge space.</p>
+                    <a href="#connect" class="action-link nav-target">Secure Review</a>
+                </div>
+                <div class="img-frame">
+                    <img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1200&q=80" alt="Beautiful sunbeam cutting through rich green moss gardens">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Asymmetric Editorial Footer -->
+    <footer id="connect">
+        <div class="container">
+            <div class="footer-top-split">
+                <div class="footer-brand-side">
+                    <a href="#" class="logo">KÆN<span class="dot"></span></a>
+                    <p>An architectural playground integrating natural structures into timeless, human-centric layouts.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Directives</h4>
+                    <ul>
+                        <li><a href="#">Residential</a></li>
+                        <li><a href="#">Commercial Atriums</a></li>
+                        <li><a href="#">Sculptural Parks</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Studio</h4>
+                    <ul>
+                        <li><a href="#">The Collective</a></li>
+                        <li><a href="#">Material Index</a></li>
+                        <li><a href="#">Press Archives</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Inquire</h4>
+                    <ul>
+                        <li><a href="#">Atelier Berlin</a></li>
+                        <li><a href="#">Studio Tokyo</a></li>
+                        <li><a href="#">Email Dispatch</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-base">
+                <p>&copy; 2026 KÆN Collective. Permanent Design Systems.</p>
+                <p>Designed for Contemporary Living</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Micro-Scripts -->
+    <script>
+        const customCursor = document.getElementById('custom-cursor');
+        const activeHoverTargets = document.querySelectorAll('.img-frame, .action-link, a, .manifesto-card');
+
+        // Track and map precise custom mouse pointer coordinates
+        window.addEventListener('mousemove', (event) => {
+            customCursor.style.left = `${event.clientX}px`;
+            customCursor.style.top = `${event.clientY}px`;
+        });
+
+        // Toggle hover states for custom reactive cursor expansion
+        activeHoverTargets.forEach(target => {
+            target.addEventListener('mouseenter', () => {
+                document.body.classList.add('hover-active');
+            });
+            target.addEventListener('mouseleave', () => {
+                document.body.classList.remove('hover-active');
+            });
+        });
+
+        // Seamless intra-page smooth anchor animations
+        document.querySelectorAll('.nav-target').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const destinationId = this.getAttribute('href');
+                if (destinationId.startsWith('#')) {
+                    e.preventDefault();
+                    document.querySelector(destinationId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
