@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef } from 'react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { motion, useScroll, useTransform, AnimatePresence, Variants } from 'framer-motion';
 
 const libraryImages = [
   { id: 1, url: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?q=80&w=1000&auto=format&fit=crop", aspect: "aspect-[3/4]", category: "exterior" },
@@ -16,7 +16,7 @@ const libraryImages = [
 
 const categories = ["all", "exterior", "interior", "nature"];
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -24,7 +24,7 @@ const containerVariants = {
   }
 };
 
-const cardVariants = {
+const cardVariants: Variants = {
   hidden: { opacity: 0, y: 30, scale: 0.96 },
   visible: { 
     opacity: 1, 
@@ -32,7 +32,7 @@ const cardVariants = {
     scale: 1,
     transition: {
       duration: 0.6,
-      ease: [0.215, 0.61, 0.355, 1] as any // Cast as any or use string "cubic-bezier(0.215, 0.61, 0.355, 1)"
+      ease: [0.215, 0.61, 0.355, 1]
     }
   },
   exit: { opacity: 0, scale: 0.95, transition: { duration: 0.2 } }
@@ -96,10 +96,14 @@ export default function StaggeredPinterestGallery() {
             initial="hidden"
             animate="visible"
             exit="hidden"
-            className="hidden md:grid grid-cols-3 gap-6 items-start"
+            className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 items-start"
           >
             {[col1, col2, col3].map((col, i) => (
-              <motion.div key={i} style={{ y: i === 0 ? yColumn1 : i === 1 ? yColumn2 : yColumn3 }} className="flex flex-col gap-6">
+              <motion.div 
+                key={i} 
+                style={{ y: i === 0 ? yColumn1 : i === 1 ? yColumn2 : yColumn3 }} 
+                className={`flex flex-col gap-4 md:gap-6 ${i === 2 ? 'hidden md:flex' : ''}`}
+              >
                 {col.map((img) => (
                   <motion.div
                     variants={cardVariants}
@@ -108,7 +112,12 @@ export default function StaggeredPinterestGallery() {
                     className="overflow-hidden bg-[#0a0a0a] rounded-2xl group cursor-pointer relative"
                   >
                     <div className={`w-full ${img.aspect} overflow-hidden rounded-2xl`}>
-                      <img src={img.url} alt="Gallery view" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-700" loading="lazy" />
+                      <img 
+                        src={img.url} 
+                        alt="Gallery view" 
+                        className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-700" 
+                        loading="lazy" 
+                      />
                     </div>
                   </motion.div>
                 ))}
